@@ -142,8 +142,10 @@
   }
 
   /* ---------- Produktionen: Plakat oder Standbild; beim Darüberfahren läuft die Szene (Handy: sobald sie im Bild ist) ---------- */
+  /* Safari auf dem iPhone blockiert automatisches Abspielen im Stromsparmodus; Antippen startet die Szene
+     deshalb immer (eine Berührung erlaubt das Abspielen), auch bei «Bewegung reduzieren». */
   var tiles = all('.scene--video');
-  if (tiles.length && !reduce) {
+  if (tiles.length) {
     var canHover = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
     var sceneOn = function (tile) {
       var v = tile.querySelector('.scene__video');
@@ -151,6 +153,15 @@
       if (v.preload !== 'auto') { v.preload = 'auto'; }
       tryPlay(v);
     };
+    tiles.forEach(function (tile) {
+      tile.addEventListener('click', function () {
+        if (tile.classList.contains('is-playing')) {
+          sceneOff(tile);
+        } else {
+          sceneOn(tile);
+        }
+      });
+    });
     var sceneOff = function (tile) {
       var v = tile.querySelector('.scene__video');
       tile.classList.remove('is-on');
@@ -162,7 +173,7 @@
       v.addEventListener('playing', function () {
         if (tile.classList.contains('is-on')) { tile.classList.add('is-playing'); }
       });
-      if (canHover) {
+      if (canHover && !reduce) {
         tile.addEventListener('mouseenter', function () { sceneOn(tile); });
         tile.addEventListener('mouseleave', function () { sceneOff(tile); });
       }
@@ -173,6 +184,7 @@
           var tile = entry.target;
           window.clearTimeout(tile._wait);
           if (entry.intersectionRatio >= 0.6) {
+            if (reduce) { return; }
             tile._wait = window.setTimeout(function () { sceneOn(tile); }, 700);
           } else {
             sceneOff(tile);

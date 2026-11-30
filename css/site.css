@@ -406,6 +406,7 @@ button { font: inherit; color: inherit; }
   position: absolute; left: 4.5%; top: 8%; height: 84%; width: auto; max-width: none; border-radius: 2px;
   box-shadow: 0 16px 44px rgba(0, 0, 0, .65); transition: opacity .5s ease, transform .7s cubic-bezier(.2, .7, .2, 1);
 }
+.scene--video { cursor: pointer; }
 .scene__video { opacity: 0; transition: opacity .5s ease; }
 .scene.is-playing .scene__video { opacity: 1; }
 .scene.is-playing .scene__still, .scene.is-playing .scene__bg, .scene.is-playing .scene__poster { opacity: 0; }

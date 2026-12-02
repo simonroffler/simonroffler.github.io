@@ -98,9 +98,9 @@
     }
   }
 
-  /* ---------- CV neben der Bio: bleibt beim Lesen stehen. Ist er höher als der Bildschirm (mit Rollen),
-     scrollt er zuerst mit und bleibt erst stehen, wenn sein Ende sichtbar ist. ---------- */
-  var cvBox = doc.querySelector('.about__cv');
+  /* ---------- Fakten neben der Bio: bleiben beim Lesen stehen. Sind sie höher als der Bildschirm,
+     scrollen sie zuerst mit und bleiben erst stehen, wenn ihr Ende sichtbar ist. ---------- */
+  var cvBox = doc.querySelector('.about__side');
   if (cvBox) {
     var cvTop = function () {
       cvBox.style.top = '';
@@ -276,8 +276,13 @@
     });
     strip.appendChild(dotsEl);
 
+    /* Am Computer: Mosaik mit allen Fotos auf einen Blick (Simon, 03.12.2026), ohne Schärfeverlagerung */
+    var mosaicQuery = window.matchMedia('(min-width: 861px)');
+    var mosaic = false;
+
     var update = function () {
       ticking = false;
+      if (mosaic) { return; }
       var vw = track.clientWidth;
       var x;
       if (pinned) {
@@ -313,7 +318,20 @@
       if (!ticking) { ticking = true; window.requestAnimationFrame(update); }
     };
     var measure = function () {
-      pinned = pinQuery.matches && !reduce;
+      mosaic = mosaicQuery.matches;
+      section.classList.toggle('is-mosaic', mosaic);
+      if (mosaic) {
+        pinned = false;
+        section.classList.remove('is-pinned');
+        section.style.height = '';
+        track.style.transform = '';
+        track.style.paddingLeft = '';
+        track.style.paddingRight = '';
+        lis.forEach(function (li) { li.style.setProperty('--d', '0'); li.classList.add('is-sharp'); });
+        current = -1;
+        return;
+      }
+      pinned = pinQuery.matches && !reduce && strip.getAttribute('data-pin') !== 'nein';
       section.classList.toggle('is-pinned', pinned);
       track.style.transform = '';
       var vw = strip.clientWidth;
@@ -359,6 +377,7 @@
       resizeTimer = window.setTimeout(measure, 120);
     });
     if (pinQuery.addEventListener) { pinQuery.addEventListener('change', measure); }
+    if (mosaicQuery.addEventListener) { mosaicQuery.addEventListener('change', measure); }
     /* Wischen im fixierten Streifen: zum nächsten oder vorherigen Foto (die Seite scrollt dazu mit) */
     var touch = null;
     strip.addEventListener('touchstart', function (ev) {

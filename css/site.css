@@ -198,23 +198,10 @@ button { font: inherit; color: inherit; }
 .bio .bio__lead { font-size: clamp(1.28rem, 2vw, 1.65rem); line-height: 1.42; font-weight: 500; color: var(--text); max-width: 46ch; }
 .bio__leer { color: var(--muted); font-style: italic; border: 1px dashed var(--line); border-radius: 6px; padding: 22px 24px; max-width: 46ch; }
 
-.about__cv { padding-top: clamp(0px, 1vw, 12px); }
-/* Die Bio ist länger als der CV: der CV bleibt beim Lesen stehen. */
-@media (min-width: 861px) { .about__cv { position: sticky; top: calc(var(--top-h) + 24px); } }
-.cv__head {
-  font: 600 .74rem/1 var(--body); letter-spacing: .26em; text-transform: uppercase; color: var(--accent);
-  padding-bottom: 18px; margin-bottom: 30px; border-bottom: 1px solid var(--line);
-}
-.cv + .cv { margin-top: 40px; }
-.cv__list li {
-  display: grid; grid-template-columns: 4.4ch 1fr; gap: 18px; padding: 11px 0;
-  border-top: 1px solid var(--line-2); line-height: 1.35;
-}
-.cv__list li:last-child { border-bottom: 1px solid var(--line-2); }
-.cv__year { color: var(--muted); font-variant-numeric: tabular-nums; }
-/* Rolle unter dem Titel, ruhiger als der Titel */
-.cv__role { display: block; margin-top: 3px; font-size: .86em; color: var(--muted); }
-.cv__more { display: inline-block; margin-top: 26px; }
+/* Neben der Bio: Fakten und Profile (seit 30.11.2026; die Credits stehen in den Produktions-Kacheln).
+   Die Bio ist länger: die Spalte bleibt beim Lesen stehen. */
+.about__side { padding-top: clamp(0px, 1vw, 12px); }
+@media (min-width: 861px) { .about__side { position: sticky; top: calc(var(--top-h) + 24px); } }
 
 .textlink {
   font: 600 .74rem/1.4 var(--body); letter-spacing: .2em; text-transform: uppercase; text-decoration: none;
@@ -223,10 +210,10 @@ button { font: inherit; color: inherit; }
 .textlink:hover { color: var(--accent); }
 
 .facts {
-  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 clamp(24px, 4vw, 56px);
-  margin-top: clamp(48px, 7vw, 96px); border-top: 1px solid var(--line);
+  display: grid; grid-template-columns: minmax(0, 1fr); grid-auto-flow: row dense; gap: 0 24px;
+  border-top: 1px solid var(--line);
 }
-.facts div { padding: 22px 0; border-bottom: 1px solid var(--line-2); }
+.facts div { padding: 18px 0; border-bottom: 1px solid var(--line-2); }
 .facts dt { font: 600 .7rem/1 var(--body); letter-spacing: .24em; text-transform: uppercase; color: var(--muted); margin-bottom: 10px; }
 .facts dd { line-height: 1.45; }
 
@@ -257,9 +244,11 @@ button { font: inherit; color: inherit; }
 
 @media (max-width: 860px) {
   .about__grid { grid-template-columns: 1fr; }
+  /* Handy und Tablet: kurze Fakten zu zweit nebeneinander, lange über die ganze Breite */
   .facts { grid-template-columns: 1fr 1fr; }
+  .facts .facts__wide { grid-column: 1 / -1; }
+  .facts div { padding: 16px 0; }
 }
-@media (max-width: 520px) { .facts { grid-template-columns: 1fr; } }
 
 /* ---------- Showreel ---------- */
 
@@ -333,6 +322,18 @@ button { font: inherit; color: inherit; }
 .strip__prev { left: max(10px, calc(var(--pad) - 25px)); }
 .strip__next { right: max(10px, calc(var(--pad) - 25px)); }
 .strip__credit { margin-top: 18px; font-size: .8rem; color: var(--muted); letter-spacing: .04em; }
+
+/* Mosaik am Computer (Simon, 03.12.2026): alle Fotos auf einen Blick, das erste gross. Handy: Streifen zum Wischen. */
+.js .photos.is-mosaic .strip__track {
+  display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: clamp(10px, 1.2vw, 16px);
+  max-width: calc(var(--wrap) + 2 * var(--pad)); margin: 0 auto; padding: 0 var(--pad);
+  overflow: visible; scroll-snap-type: none; transform: none;
+}
+.js .photos.is-mosaic .strip__track li:first-child { grid-column: span 2; grid-row: span 2; }
+.js .photos.is-mosaic .strip__item { height: auto; width: 100%; aspect-ratio: 2 / 3; transform: none; }
+.js .photos.is-mosaic .strip__item img { width: 100%; height: 100%; object-fit: cover; filter: none; }
+.js .photos.is-mosaic .strip__item::after { display: none; }
+.js .photos.is-mosaic .strip__btn, .js .photos.is-mosaic .strip__dots, .js .photos.is-mosaic .photos__now { display: none; }
 
 /* Laufband */
 .strip[data-mode="laufband"] .strip__track { cursor: grab; }
@@ -438,6 +439,10 @@ button { font: inherit; color: inherit; }
 }
 .scene--big .scene__title { font-size: clamp(1.6rem, 3.2vw, 2.8rem); }
 .scene__meta { font: 600 .68rem/1.3 var(--body); letter-spacing: .2em; text-transform: uppercase; color: var(--soft); }
+/* Rolle unter Sender und Jahr (die Kacheln sind zugleich der CV) */
+.scene__role { display: block; margin-top: 6px; font-size: .92rem; line-height: 1.3; color: var(--text); }
+.scene__orig { font-family: var(--body); font-size: .5em; font-weight: 500; letter-spacing: .04em; text-transform: none; color: var(--soft); white-space: nowrap; }
+.work__more { display: inline-block; margin-top: clamp(28px, 4vw, 44px); }
 
 .scene--next {
   grid-column: 1 / -1; aspect-ratio: auto; min-height: clamp(130px, 14vw, 180px);

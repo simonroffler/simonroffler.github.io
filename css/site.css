@@ -528,6 +528,15 @@ address a:hover { color: var(--accent); border-color: var(--accent); }
 .foot { padding: 26px 0 34px; border-top: 1px solid var(--line-2); color: var(--muted); font-size: .82rem; }
 .foot .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
 .foot a { text-decoration: none; }
+/* Impressum & Datenschutz */
+.legal { min-height: 70vh; }
+.legal .wrap { max-width: calc(760px + 2 * var(--pad)); }
+.legal__back { margin-bottom: clamp(28px, 4vw, 48px); }
+.legal__part { margin-top: clamp(32px, 4vw, 48px); padding-top: 24px; border-top: 1px solid var(--line-2); }
+.legal__part .h3 { margin: 0 0 14px; font: 600 .74rem/1 var(--body); letter-spacing: .24em; text-transform: uppercase; color: var(--accent); }
+.legal__part p { color: var(--soft); line-height: 1.6; }
+.legal__part p + p { margin-top: 1em; }
+.legal__part a { text-decoration: underline; text-underline-offset: 3px; }
 .foot a:hover { color: var(--text); }
 
 .draft {
